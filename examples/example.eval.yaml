@@ -1,0 +1,30 @@
+name: Basic Sanity
+description: A tiny suite that exercises each metric type.
+
+cases:
+  - name: capital_of_france
+    input: What is the capital of France?
+    expected: Paris
+    metric: contains
+
+  - name: greeting_regex
+    input: Say hi in one word.
+    expected: "^(hi|hello|hey)"
+    metric: regex_match
+
+  - name: numeric_answer
+    input: "Compute 2 + 2. Reply with just the number, no other text."
+    expected: "4"
+    metric: exact_match
+
+  - name: all_keywords_present
+    input: List the primary colors.
+    expected: [red, blue, yellow]
+    metric: contains_all
+
+  - name: fuzzy_paragraph
+    input: Write one sentence summarizing photosynthesis.
+    expected: Plants convert sunlight into energy using chlorophyll.
+    metric: similarity
+    metric_config:
+      threshold: 0.5
